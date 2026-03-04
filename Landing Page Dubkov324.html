@@ -1,0 +1,4077 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Точка Дыма — стильная кальянная зона на выезд в Санкт-Петербурге. Без угля и хлопот. Привезём, настроим, обслужим и уберём. Электрокальяны для квартир, лофтов, вечеринок. 18+">
+  <title>Точка Дыма — кальянная зона на выезд в СПб | Без угля</title>
+
+  <!-- OG -->
+  <meta property="og:title" content="Точка Дыма — кальянная зона на выезд в СПб">
+  <meta property="og:description" content="Стильная кальянная зона на выезд — без угля и хлопот. Квартира, лофт, ивент. Привезём и уберём. 18+">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#06080c">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Точка Дыма",
+    "description": "Кальянная зона на выезд в Санкт-Петербурге. Электрокальяны без угля для вечеринок.",
+    "addressLocality": "Санкт-Петербург",
+    "addressCountry": "RU",
+    "priceRange": "$$",
+    "openingHours": "Mo-Su 10:00-02:00"
+  }
+  </script>
+
+  <style>
+/* ============================================
+   ТОЧКА ДЫМА — CSS
+   Neon Dark Minimal
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+/* === CSS VARIABLES === */
+:root {
+  --bg-0: #06080c;
+  --bg-1: #0c1018;
+  --bg-2: #111620;
+  --card: #131925;
+  --card-hover: #182030;
+  --text: #e8eaf2;
+  --muted: #7a8499;
+  --muted-2: #4a5268;
+  --accent-1: #00e8b5;
+  --accent-2: #7c3aed;
+  --accent-3: #ff6b35;
+  --glow: 0 0 30px rgba(0, 232, 181, 0.3);
+  --glow-strong: 0 0 60px rgba(0, 232, 181, 0.4);
+  --glow-purple: 0 0 30px rgba(124, 58, 237, 0.4);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-accent: rgba(0, 232, 181, 0.25);
+  --header-height: 72px;
+  --radius: 16px;
+  --radius-lg: 24px;
+}
+
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--bg-0);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open { overflow: hidden; }
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+
+p { line-height: 1.7; }
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+/* === LAYOUT === */
+.container {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section { padding: 100px 0; }
+
+/* === PROGRESS BAR === */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  z-index: 1000;
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px var(--accent-1);
+}
+
+/* === HEADER === */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+#header.is-scrolled {
+  background: rgba(6, 8, 12, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-accent);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.logo-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  box-shadow: 0 0 10px var(--accent-1), 0 0 20px rgba(0, 232, 181, 0.4);
+  animation: pulse-dot 3s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-1), 0 0 16px rgba(0, 232, 181, 0.4); transform: scale(1); }
+  50% { box-shadow: 0 0 16px var(--accent-1), 0 0 32px rgba(0, 232, 181, 0.6); transform: scale(1.15); }
+}
+
+/* Desktop Nav */
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-desktop a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.nav-desktop a:hover,
+.nav-desktop a.active {
+  color: var(--accent-1);
+  background: rgba(0, 232, 181, 0.08);
+}
+
+/* Header CTA */
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Burger */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  border: none;
+  background: none;
+}
+
+.burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Mobile Menu */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 850;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  background: var(--bg-1);
+  border-left: 1px solid var(--border);
+  z-index: 860;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 32px 40px;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu.active { transform: translateX(0); }
+
+.mobile-menu a {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s ease;
+}
+
+.mobile-menu a:hover { color: var(--accent-1); }
+
+.mobile-menu-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  padding: 14px 28px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover::before { opacity: 1; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-1), #00c4a0);
+  color: #06080c;
+  box-shadow: 0 4px 20px rgba(0, 232, 181, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 232, 181, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-accent);
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 232, 181, 0.08);
+  border-color: var(--accent-1);
+  color: var(--accent-1);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 0.82rem;
+}
+
+.btn-lg {
+  padding: 18px 36px;
+  font-size: 1rem;
+}
+
+.btn-tg {
+  background: #22a3e0;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(34, 163, 224, 0.3);
+}
+
+.btn-tg:hover {
+  background: #1a90c8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(34, 163, 224, 0.4);
+}
+
+.btn-wa {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+}
+
+.btn-wa:hover {
+  background: #1db954;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+}
+
+.btn-full { width: 100%; }
+
+/* Icon buttons */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+  border-color: var(--accent-1);
+  color: var(--accent-1);
+  background: rgba(0, 232, 181, 0.08);
+  transform: translateY(-2px);
+}
+
+/* === SECTION LABELS === */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-1);
+  margin-bottom: 20px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--accent-1);
+}
+
+.section-title {
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 560px;
+  margin-bottom: 56px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--header-height);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg video,
+.hero-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(6, 8, 12, 0.85) 0%,
+    rgba(6, 8, 12, 0.6) 40%,
+    rgba(6, 8, 12, 0.8) 100%
+  );
+  z-index: 1;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 232, 181, 0.12) 0%, transparent 70%);
+  top: 20%;
+  right: -10%;
+  z-index: 1;
+  animation: float-glow 6s ease-in-out infinite;
+}
+
+@keyframes float-glow {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20px, 20px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 80px 0;
+  max-width: 760px;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 40px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--muted);
+  backdrop-filter: blur(8px);
+}
+
+.badge-accent {
+  background: rgba(0, 232, 181, 0.1);
+  border-color: rgba(0, 232, 181, 0.25);
+  color: var(--accent-1);
+}
+
+.hero-h1 {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #fff 0%, #cde8e0 60%, var(--accent-1) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: rgba(232, 234, 242, 0.75);
+  margin-bottom: 40px;
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.hero-microcopy {
+  font-size: 0.82rem;
+  color: var(--muted-2);
+  margin-bottom: 36px;
+}
+
+.hero-contacts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-contacts-label {
+  font-size: 0.8rem;
+  color: var(--muted-2);
+  margin-right: 4px;
+}
+
+/* ============================================
+   SOCIAL PROOF BAR
+   ============================================ */
+#social-proof {
+  padding: 40px 0;
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.sp-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.sp-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+
+.sp-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(0, 232, 181, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-1);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.sp-text strong {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.sp-text span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ============================================
+   HOW IT WORKS
+   ============================================ */
+#how {
+  padding: 100px 0;
+  background: var(--bg-0);
+}
+
+.steps-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.steps-timeline::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-1), var(--accent-2), var(--accent-1), transparent);
+  opacity: 0.4;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 8px;
+  position: relative;
+}
+
+.step-num {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-1);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 20px rgba(0, 232, 181, 0.15);
+}
+
+.step-icon {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.step h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.step p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.how-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.how-cta-text {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ============================================
+   WHY US
+   ============================================ */
+#why {
+  padding: 100px 0;
+  background: var(--bg-1);
+}
+
+.utp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.utp-card {
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.utp-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 0% 0%, rgba(0, 232, 181, 0.06) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.utp-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.utp-card:hover::after { opacity: 1; }
+
+.utp-emoji {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.utp-card h4 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.utp-card p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ============================================
+   FORMATS
+   ============================================ */
+#formats {
+  padding: 100px 0;
+  background: var(--bg-0);
+}
+
+.formats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.format-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+.format-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.format-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,8,12,0.9) 0%, rgba(6,8,12,0.2) 60%, transparent 100%);
+  transition: all 0.3s ease;
+}
+
+.format-card:hover img { transform: scale(1.07); }
+
+.format-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--glow);
+}
+
+.format-card:hover .format-card-overlay {
+  background: linear-gradient(to top, rgba(6,8,12,0.95) 0%, rgba(0,232,181,0.05) 60%, transparent 100%);
+}
+
+.format-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+}
+
+.format-emoji {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.format-card h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.formats-note {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ============================================
+   PACKAGES
+   ============================================ */
+#packages {
+  padding: 100px 0;
+  background: var(--bg-1);
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.pkg-card {
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pkg-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border);
+  transition: background 0.3s ease;
+}
+
+.pkg-card.recommended {
+  border-color: var(--border-accent);
+  background: var(--card-hover);
+}
+
+.pkg-card.recommended::before {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  box-shadow: 0 0 12px rgba(0, 232, 181, 0.5);
+}
+
+.pkg-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  border-color: var(--border-accent);
+}
+
+.pkg-card.recommended:hover {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0, 232, 181, 0.15);
+}
+
+.pkg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #06080c;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+
+.pkg-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.pkg-for {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.pkg-features {
+  list-style: none;
+  margin-bottom: 32px;
+  flex: 1;
+}
+
+.pkg-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pkg-features li:last-child { border-bottom: none; }
+
+.pkg-features li::before {
+  content: '✓';
+  color: var(--accent-1);
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.pkg-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Addons */
+.addons-section {
+  margin-top: 60px;
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.addons-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+.addons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.addon-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.addon-item:hover {
+  border-color: var(--border-accent);
+}
+
+.addon-item span { color: var(--muted); }
+
+.badge-soon {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(124, 58, 237, 0.15);
+  color: #b07ef0;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  margin-left: auto;
+}
+
+/* ============================================
+   QUIZ
+   ============================================ */
+#quiz-section {
+  padding: 100px 0;
+  background: var(--bg-0);
+  position: relative;
+  overflow: hidden;
+}
+
+#quiz-section::before {
+  content: '';
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.07) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.quiz-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.quiz-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+}
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.quiz-progress-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 8px rgba(0, 232, 181, 0.5);
+}
+
+.quiz-step-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.quiz-step {
+  display: none;
+  animation: slide-in 0.3s ease;
+}
+
+.quiz-step.active { display: block; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.quiz-q {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.quiz-option {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.quiz-option:hover {
+  border-color: var(--border-accent);
+  background: rgba(0, 232, 181, 0.05);
+}
+
+.quiz-option.selected {
+  border-color: var(--accent-1);
+  background: rgba(0, 232, 181, 0.1);
+  color: var(--accent-1);
+}
+
+.quiz-next {
+  width: 100%;
+}
+
+/* Quiz Contact Step */
+.quiz-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full { grid-column: 1 / -1; }
+
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-label span { color: var(--accent-1); }
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: all 0.2s ease;
+  -webkit-appearance: none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(0, 232, 181, 0.1);
+}
+
+.form-input.error { border-color: #ff5555; }
+.form-error { font-size: 0.78rem; color: #ff5555; margin-top: 4px; display: none; }
+.form-input.error + .form-error { display: block; }
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8499' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 40px;
+  background-color: var(--bg-1);
+}
+
+.form-select option {
+  background: var(--bg-1);
+  color: var(--text);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.form-checkbox input {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-1);
+  accent-color: var(--accent-1);
+  flex-shrink: 0;
+  margin-top: 1px;
+  cursor: pointer;
+}
+
+.form-checkbox a { color: var(--accent-1); }
+
+/* Quiz Result */
+.quiz-result {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.result-package {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--accent-1);
+  margin: 16px 0;
+}
+
+.result-features {
+  list-style: none;
+  margin: 20px 0 28px;
+  text-align: left;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.result-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(0, 232, 181, 0.05);
+  border: 1px solid rgba(0, 232, 181, 0.1);
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.result-features li::before {
+  content: '✓';
+  color: var(--accent-1);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.result-cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Success State */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.form-success.active { display: block; }
+
+.success-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.success-cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* ============================================
+   GALLERY
+   ============================================ */
+#gallery {
+  padding: 100px 0;
+  background: var(--bg-1);
+}
+
+.gallery-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.gallery-tab {
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gallery-tab.active {
+  background: var(--accent-1);
+  border-color: var(--accent-1);
+  color: #06080c;
+}
+
+.gallery-tab:hover:not(.active) {
+  border-color: var(--border-accent);
+  color: var(--text);
+}
+
+.gallery-panel { display: none; }
+.gallery-panel.active { display: block; }
+
+.gallery-grid {
+  columns: 3;
+  column-gap: 16px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.02);
+  border-color: var(--border-accent);
+  box-shadow: var(--glow);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.video-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 9/16;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.video-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6,8,12,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.video-play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 232, 181, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.video-play svg {
+  width: 20px;
+  height: 20px;
+  fill: #06080c;
+  margin-left: 3px;
+}
+
+.video-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--glow);
+}
+
+.video-card:hover .video-play {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(0, 232, 181, 0.6);
+}
+
+.video-card-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(to top, rgba(6,8,12,0.9) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Video Modal */
+.video-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0,0,0,0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  padding: 20px;
+}
+
+.video-modal-overlay.active { display: flex; }
+
+.video-modal-inner {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.video-modal-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.video-modal-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.video-modal-close:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: var(--accent-1);
+  color: var(--accent-1);
+}
+
+.video-modal-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 0 60px rgba(0,232,181,0.15);
+}
+
+.video-modal-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-modal-note {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--muted-2);
+}
+
+.video-modal-note a {
+  color: var(--accent-1);
+  text-decoration: underline;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox-inner {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.lightbox-inner img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.lightbox-arrow:hover { background: rgba(0,0,0,0.8); }
+.lightbox-arrow.prev { left: -64px; }
+.lightbox-arrow.next { right: -64px; }
+
+/* ============================================
+   REVIEWS
+   ============================================ */
+#reviews {
+  padding: 100px 0;
+  background: var(--bg-0);
+}
+
+.reviews-carousel {
+  position: relative;
+}
+
+.reviews-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.review-card {
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.review-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+}
+
+.review-stars {
+  color: #ffd700;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  font-size: 0.92rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.review-text em {
+  color: var(--accent-1);
+  font-style: normal;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #06080c;
+  flex-shrink: 0;
+}
+
+.review-info strong {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.review-info span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.reviews-cta {
+  text-align: center;
+  margin-top: 48px;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+#faq {
+  padding: 100px 0;
+  background: var(--bg-1);
+}
+
+.faq-container {
+  max-width: 760px;
+}
+
+.faq-controls {
+  margin-bottom: 32px;
+}
+
+.faq-toggle-all {
+  font-size: 0.85rem;
+  color: var(--accent-1);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.faq-toggle-all:hover { opacity: 0.7; }
+
+.faq-list { border-top: 1px solid var(--border); }
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 16px;
+  transition: color 0.2s ease;
+  color: var(--text);
+}
+
+.faq-question:hover { color: var(--accent-1); }
+
+/* Внутри .faq-question два <span>: текст и .faq-icon.
+   Раньше это правило применялось к обоим, из-за чего иконка получала flex:1
+   и могла наслаиваться на текст. */
+.faq-question span { flex: initial; }
+.faq-question span:first-child {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  flex: 1;
+  min-width: 0; /* текст переносится и не залезает под иконку */
+}
+
+.faq-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.faq-item.open .faq-icon {
+  background: var(--accent-1);
+  border-color: var(--accent-1);
+  color: #06080c;
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.faq-item.open .faq-answer { max-height: 400px; }
+
+.faq-answer-inner {
+  padding: 0 0 22px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* ============================================
+   SAFETY
+   ============================================ */
+#safety {
+  padding: 80px 0;
+  background: var(--bg-0);
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.safety-list {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.safety-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.safety-list li:last-child { border-bottom: none; }
+
+.safety-icon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.safety-icon-item {
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.safety-icon-item .icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+.safety-icon-item span { font-size: 0.82rem; color: var(--muted); }
+
+.safety-note {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted-2);
+  line-height: 1.6;
+}
+
+/* ============================================
+   FINAL CTA
+   ============================================ */
+#contact {
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-1);
+}
+
+.contact-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 232, 181, 0.06) 0%, transparent 65%);
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-left {
+  padding-top: 20px;
+}
+
+.contact-left h2 { margin-bottom: 16px; }
+
+.contact-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.contact-messengers {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-form {
+  background: var(--card);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.contact-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.contact-form-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+#footer {
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+  padding: 64px 0 32px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-brand .logo {
+  margin-bottom: 12px;
+}
+
+.footer-tagline {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.6;
+  max-width: 240px;
+}
+
+.footer-col h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: var(--muted);
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-links a:hover { color: var(--accent-1); }
+
+.footer-links button {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  text-align: left;
+}
+
+.footer-links button:hover { color: var(--accent-1); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  gap: 16px;
+}
+
+.footer-copyright {
+  font-size: 0.82rem;
+  color: var(--muted-2);
+}
+
+.footer-age {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 950;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  padding: 20px;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 40px;
+}
+
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 4px; }
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  color: var(--text);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.modal h3 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  padding-right: 40px;
+}
+
+.modal-features {
+  list-style: none;
+  margin: 16px 0;
+}
+
+.modal-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.modal-features li:last-child { border-bottom: none; }
+
+/* Privacy modal */
+.privacy-content h3 { margin: 20px 0 10px; font-size: 1rem; }
+.privacy-content p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+.neon-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  border-radius: 2px;
+  margin-bottom: 24px;
+  box-shadow: 0 0 10px rgba(0, 232, 181, 0.4);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .sp-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-timeline { grid-template-columns: 1fr; gap: 0; }
+  .steps-timeline::before { display: none; }
+  .step { flex-direction: row; text-align: left; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { flex-shrink: 0; margin-bottom: 0; margin-right: 20px; }
+  .step-content { flex: 1; }
+  .utp-grid { grid-template-columns: repeat(2, 1fr); }
+  .formats-grid { grid-template-columns: repeat(3, 1fr); }
+  .packages-grid { grid-template-columns: 1fr; gap: 20px; }
+  .pkg-card { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  .pkg-card .pkg-features { width: 100%; }
+  .pkg-card .pkg-cta { flex-direction: row; width: 100%; }
+  .reviews-track { grid-template-columns: 1fr; gap: 16px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .addons-grid { grid-template-columns: repeat(2, 1fr); }
+  .safety-grid { grid-template-columns: 1fr; }
+  .packages-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .section { padding: 72px 0; }
+  
+  .nav-desktop, .header-cta .btn-primary { display: none; }
+  .burger { display: flex; }
+  
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.7rem; }
+  
+  .hero-content { padding: 60px 0; }
+  .hero-sub { font-size: 1rem; }
+  
+  .sp-grid { grid-template-columns: repeat(2, 1fr); }
+  .utp-grid { grid-template-columns: 1fr; }
+  .formats-grid { grid-template-columns: repeat(2, 1fr); }
+  .packages-grid { grid-template-columns: 1fr; }
+  .pkg-card { flex-direction: column; }
+  .pkg-card .pkg-cta { flex-direction: column; }
+  .reviews-track { grid-template-columns: 1fr; }
+  .gallery-grid { columns: 2; }
+  .video-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-inner { grid-template-columns: 1fr; }
+  .contact-form-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .quiz-form-grid { grid-template-columns: 1fr; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .quiz-card { padding: 28px 24px; }
+  .modal { padding: 28px 24px; }
+  .addons-grid { grid-template-columns: 1fr; }
+  .contact-messengers { flex-direction: column; }
+  .lightbox-arrow { display: none; }
+  .how-cta { flex-direction: column; align-items: flex-start; }
+  .safety-icon-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .formats-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { columns: 1; }
+  .video-grid { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+  .result-cta { flex-direction: column; }
+  .result-cta .btn { width: 100%; }
+  .footer-top { grid-template-columns: 1fr; }
+  .sp-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- ============ HEADER ============ -->
+<header id="header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#hero" class="logo" aria-label="Точка Дыма — на главную">
+        <span class="logo-dot" aria-hidden="true"></span>
+        Точка Дыма
+      </a>
+
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="#how">Как это работает</a>
+        <a href="#formats">Форматы</a>
+        <a href="#packages">Пакеты</a>
+        <a href="#quiz-section">Рассчитать</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <div class="header-cta">
+        <a href="#contact" class="btn btn-primary btn-sm" data-track="cta_click_book">Забронировать</a>
+        <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" aria-hidden="true"></div>
+
+<!-- Mobile menu -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Мобильное меню">
+  <a href="#how">Как это работает</a>
+  <a href="#formats">Форматы</a>
+  <a href="#packages">Пакеты</a>
+  <a href="#quiz-section">Рассчитать</a>
+  <a href="#gallery">Галерея</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Контакты</a>
+  <div class="mobile-menu-bottom">
+    <a href="https://t.me/vldq06" class="btn btn-tg btn-full" target="_blank" rel="noopener" data-track="messenger_click_tg">
+      Telegram
+    </a>
+    <a href="https://wa.me/79516729204" class="btn btn-wa btn-full" target="_blank" rel="noopener" data-track="messenger_click_wa">
+      WhatsApp
+    </a>
+    <a href="#contact" class="btn btn-primary btn-full" data-track="cta_click_book">Забронировать</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="hero" aria-label="Главная">
+  <div class="hero-bg">
+    <picture>
+      <source srcset="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=1600&auto=format&fm=webp" type="image/webp">
+      <img
+        src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=1600&auto=format"
+        alt="Стильная лаунж-зона вечеринки"
+        loading="eager"
+      >
+    </picture>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badges reveal">
+        <span class="badge badge-accent">⚡ Монтаж ~30 минут</span>
+        <span class="badge">18+</span>
+        <span class="badge">Квартира / Лофт / Ивент</span>
+        <span class="badge">Никотин / Безникотина</span>
+      </div>
+
+      <h1 class="hero-h1 reveal reveal-delay-1">
+        Центр притяжения<br>твоей вечеринки
+      </h1>
+
+      <p class="hero-sub reveal reveal-delay-2">
+        Стильная кальянная зона на выезд в Санкт-Петербурге — без угля и лишних хлопот.<br>
+        Привезём, настроим, обслужим и аккуратно уберём.
+      </p>
+
+      <div class="hero-cta reveal reveal-delay-3">
+        <a href="#contact" class="btn btn-primary btn-lg" data-track="cta_click_book">
+          Забронировать дату
+        </a>
+        <button class="btn btn-secondary btn-lg" data-open-quiz data-track="cta_click_quiz">
+          Рассчитать формат (1 мин)
+        </button>
+      </div>
+
+      <p class="hero-microcopy reveal reveal-delay-4">Отвечаем быстро — обычно в течение 5–10 минут.</p>
+
+      <div class="hero-contacts reveal reveal-delay-5">
+        <span class="hero-contacts-label">Написать:</span>
+        <a href="https://t.me/vldq06" class="btn-icon" aria-label="Telegram" target="_blank" rel="noopener" data-track="messenger_click_tg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.07 9.75c-.152.68-.554.843-1.123.524l-3.108-2.29-1.5 1.443c-.166.166-.305.305-.626.305l.224-3.174 5.775-5.217c.252-.224-.054-.348-.39-.124L7.09 14.41l-3.036-.947c-.66-.206-.673-.66.138-.977l11.86-4.574c.55-.2 1.03.134.51.336z"/></svg>
+        </a>
+        <a href="https://wa.me/79516729204" class="btn-icon" aria-label="WhatsApp" target="_blank" rel="noopener" data-track="messenger_click_wa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.38 1.26 4.8L2.05 22l5.42-1.42c1.37.73 2.93 1.15 4.57 1.15h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.16c-1.47 0-2.9-.39-4.15-1.14l-.3-.17-3.12.82.83-3.04-.19-.31A8.22 8.22 0 013.9 11.91C3.9 7.43 7.56 3.77 12.04 3.77c4.48 0 8.14 3.66 8.14 8.14 0 4.48-3.66 8.25-8.14 8.25zm4.49-6.15c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.96-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.64-1.21-1.43-1.35-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.39.08-.16.04-.29-.02-.41-.06-.12-.55-1.32-.75-1.81-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.29-.22.24-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.13.16 1.56.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+        </a>
+        <a href="tel:+79516729204" class="btn-icon" aria-label="Позвонить" data-track="phone_click">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 9.5a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.91 14a16 16 0 006.29 6.29l.38-.38a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOCIAL PROOF ============ -->
+<section id="social-proof" aria-label="Ключевые показатели">
+  <div class="container">
+    <div class="sp-grid">
+      <div class="sp-card reveal">
+        <div class="sp-icon">🎉</div>
+        <div class="sp-text">
+          <strong>100+ вечеринок</strong>
+          <span>Провели в СПб</span>
+        </div>
+      </div>
+      <div class="sp-card reveal reveal-delay-1">
+        <div class="sp-icon">⚡</div>
+        <div class="sp-text">
+          <strong>~30 минут</strong>
+          <span>Монтаж зоны</span>
+        </div>
+      </div>
+      <div class="sp-card reveal reveal-delay-2">
+        <div class="sp-icon">✨</div>
+        <div class="sp-text">
+          <strong>Чисто и аккуратно</strong>
+          <span>После нас — порядок</span>
+        </div>
+      </div>
+      <div class="sp-card reveal reveal-delay-3">
+        <div class="sp-icon">🔥</div>
+        <div class="sp-text">
+          <strong>Без угля</strong>
+          <span>Безопасно для квартир</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="section" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-label reveal">Процесс</div>
+    <h2 id="how-title" class="section-title reveal reveal-delay-1">Проще, чем заказать пиццу</h2>
+    <p class="section-subtitle reveal reveal-delay-2">5 простых шагов — и у тебя лаунж-зона мечты.</p>
+
+    <div class="steps-timeline">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <span class="step-icon">📝</span>
+          <h4>Оставляешь заявку</h4>
+          <p>В форме или мессенджере — как удобно</p>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <span class="step-icon">💬</span>
+          <h4>Уточняем детали</h4>
+          <p>Гости, место, время, предпочтения</p>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <span class="step-icon">🚀</span>
+          <h4>Приезжаем и ставим зону</h4>
+          <p>Обычно до 30 минут — и зона готова</p>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <span class="step-icon">🎧</span>
+          <h4>Ты отдыхаешь</h4>
+          <p>Мастер обслуживает весь вечер</p>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <span class="step-icon">🧹</span>
+          <h4>После — всё убираем</h4>
+          <p>Никаких углей, золы и грязи</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-cta reveal">
+      <button class="btn btn-primary" data-open-quiz data-track="cta_click_quiz">Рассчитать формат</button>
+      <span class="how-cta-text">или</span>
+      <a href="https://t.me/vldq06" class="btn btn-ghost" target="_blank" rel="noopener" data-track="messenger_click_tg">
+        Написать в Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section id="why" class="section" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-label reveal">Почему мы</div>
+    <h2 id="why-title" class="section-title reveal reveal-delay-1">Без угля. Без гари. Без заморочек.</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Электрокальяны нового поколения — удобно, чисто, стильно.</p>
+
+    <div class="utp-grid">
+      <div class="utp-card reveal">
+        <span class="utp-emoji">🔥</span>
+        <h4>Без угля</h4>
+        <p>Электрокальяны безопаснее для квартир и закрытых площадок — без искр, золы и запаха гари.</p>
+      </div>
+      <div class="utp-card reveal reveal-delay-1">
+        <span class="utp-emoji">⚡</span>
+        <h4>Быстрый монтаж</h4>
+        <p>Лаунж-зона готова примерно за 30 минут — вы занимаетесь гостями, пока мы работаем.</p>
+      </div>
+      <div class="utp-card reveal reveal-delay-2">
+        <span class="utp-emoji">✨</span>
+        <h4>Чисто</h4>
+        <p>После нас не нужно "отмывать вечеринку" — всё вывозим с собой.</p>
+      </div>
+      <div class="utp-card reveal reveal-delay-3">
+        <span class="utp-emoji">🎨</span>
+        <h4>Стильно</h4>
+        <p>Зона выглядит как pop-up lounge — неоновый свет, аккуратная стойка, брендовый декор.</p>
+      </div>
+      <div class="utp-card reveal reveal-delay-4">
+        <span class="utp-emoji">🔞</span>
+        <h4>Только 18+</h4>
+        <p>Работаем исключительно со взрослыми — строго соблюдаем возрастной ценз.</p>
+      </div>
+      <div class="utp-card reveal reveal-delay-5">
+        <span class="utp-emoji">💨</span>
+        <h4>Гибкий формат</h4>
+        <p>Никотиновый или безникотиновый вариант — подбираем под состав и пожелания гостей.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMATS ============ -->
+<section id="formats" class="section" aria-labelledby="formats-title">
+  <div class="container">
+    <div class="section-label reveal">Где работаем</div>
+    <h2 id="formats-title" class="section-title reveal reveal-delay-1">Подходит для любой тусовки</h2>
+
+    <div class="formats-grid">
+      <div class="format-card reveal">
+        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400&auto=format" alt="Квартира" loading="lazy">
+        <div class="format-card-overlay"></div>
+        <div class="format-card-content">
+          <span class="format-emoji">🏠</span>
+          <h4>Квартира</h4>
+        </div>
+      </div>
+      <div class="format-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=400&auto=format" alt="Лофт" loading="lazy">
+        <div class="format-card-overlay"></div>
+        <div class="format-card-content">
+          <span class="format-emoji">🏢</span>
+          <h4>Лофт</h4>
+        </div>
+      </div>
+      <div class="format-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&auto=format" alt="DJ / Afterparty" loading="lazy">
+        <div class="format-card-overlay"></div>
+        <div class="format-card-content">
+          <span class="format-emoji">🎧</span>
+          <h4>DJ / Afterparty</h4>
+        </div>
+      </div>
+      <div class="format-card reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&auto=format" alt="День рождения" loading="lazy">
+        <div class="format-card-overlay"></div>
+        <div class="format-card-content">
+          <span class="format-emoji">🎂</span>
+          <h4>День рождения</h4>
+        </div>
+      </div>
+      <div class="format-card reveal reveal-delay-4">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&auto=format" alt="Дом / Загород" loading="lazy">
+        <div class="format-card-overlay"></div>
+        <div class="format-card-content">
+          <span class="format-emoji">🌲</span>
+          <h4>Дом / Загород</h4>
+        </div>
+      </div>
+    </div>
+
+    <p class="formats-note reveal">
+      Работаем по Санкт-Петербургу и ближайшим районам — уточняем по адресу.
+    </p>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section id="packages" class="section" aria-labelledby="packages-title">
+  <div class="container">
+    <div class="section-label reveal">Выбери свой уровень</div>
+    <h2 id="packages-title" class="section-title reveal reveal-delay-1">Выбирай уровень движа</h2>
+    <p class="section-subtitle reveal reveal-delay-2">
+      Три пакета — под любой масштаб. Стоимость зависит от даты и локации — рассчитаем за 5 минут.
+    </p>
+
+    <div class="packages-grid">
+      <!-- Пакет 1 -->
+      <div class="pkg-card reveal">
+        <div>
+          <h3 class="pkg-name">Разогрев</h3>
+          <p class="pkg-for">Для 6–10 гостей · 2 часа</p>
+          <ul class="pkg-features">
+            <li>2 электрокальяна</li>
+            <li>2 часа обслуживания</li>
+            <li>1 мастер</li>
+            <li>Монтаж и демонтаж включены</li>
+          </ul>
+        </div>
+        <div class="pkg-cta">
+          <a href="#contact" class="btn btn-primary" data-track="cta_click_book">Забронировать</a>
+          <button class="btn btn-secondary" data-modal="pkg1">Что входит?</button>
+        </div>
+      </div>
+
+      <!-- Пакет 2 — Рекомендованный -->
+      <div class="pkg-card recommended reveal reveal-delay-1">
+        <span class="pkg-badge">⭐ Хит выбора</span>
+        <h3 class="pkg-name">Основной движ</h3>
+        <p class="pkg-for">Для 10–20 гостей · 3 часа</p>
+        <ul class="pkg-features">
+          <li>4 электрокальяна</li>
+          <li>3 часа обслуживания</li>
+          <li>1 мастер</li>
+          <li>Неоновая стойка / зона</li>
+          <li>Монтаж и демонтаж включены</li>
+        </ul>
+        <div class="pkg-cta">
+          <a href="#contact" class="btn btn-primary" data-track="cta_click_book">Забронировать</a>
+          <button class="btn btn-secondary" data-open-quiz data-track="cta_click_quiz">Рассчитать под меня</button>
+        </div>
+      </div>
+
+      <!-- Пакет 3 -->
+      <div class="pkg-card reveal reveal-delay-2">
+        <div>
+          <h3 class="pkg-name">Главная сцена</h3>
+          <p class="pkg-for">Для 20–40 гостей · 4 часа</p>
+          <ul class="pkg-features">
+            <li>6–8 электрокальянов</li>
+            <li>4 часа обслуживания</li>
+            <li>2 мастера</li>
+            <li>Расширенная лаунж-зона</li>
+            <li>Свет / декор по сценарию</li>
+          </ul>
+        </div>
+        <div class="pkg-cta">
+          <a href="#contact" class="btn btn-primary" data-track="cta_click_book">Забронировать</a>
+          <a href="https://t.me/tochkadyma" class="btn btn-ghost" target="_blank" rel="noopener" data-track="messenger_click_tg">Обсудить мероприятие</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add-ons -->
+    <div class="addons-section reveal">
+      <div class="addons-title">+ Можно усилить тусовку</div>
+      <div class="addons-grid">
+        <div class="addon-item">⏱️ &nbsp; Дополнительный час обслуживания</div>
+        <div class="addon-item">💨 &nbsp; Дополнительное устройство/станция</div>
+        <div class="addon-item">💡 &nbsp; Доп. неоновый свет / контур</div>
+        <div class="addon-item">🎈 &nbsp; Мини-декор зоны</div>
+        <div class="addon-item">🍹 &nbsp; Мобильный бар <span class="badge-soon">скоро</span></div>
+        <div class="addon-item">🌫️ &nbsp; Дым-машина <span class="badge-soon">по согласованию</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ SECTION ============ -->
+<section id="quiz-section" class="section" aria-labelledby="quiz-title">
+  <div class="container">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="section-label reveal" style="justify-content:center;">Квиз</div>
+        <h2 id="quiz-title" class="reveal reveal-delay-1">Подберём формат за 1 минуту</h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="margin:0 auto 0;">
+          Ответь на 4 вопроса — предложим оптимальный комплект и свяжемся для брони.
+        </p>
+      </div>
+
+      <div class="quiz-card reveal reveal-delay-2" data-quiz>
+        <!-- Progress -->
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" style="width:0%"></div>
+          </div>
+          <span class="quiz-step-label">Шаг 1 из 4</span>
+        </div>
+
+        <!-- Step 1: Guests -->
+        <div class="quiz-step active" data-step="1">
+          <div class="quiz-q">Сколько гостей? 👥</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-value="6–10">6–10 человек</button>
+            <button class="quiz-option" data-value="10–20">10–20 человек</button>
+            <button class="quiz-option" data-value="20–35">20–35 человек</button>
+            <button class="quiz-option" data-value="35+">35+ человек</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Location -->
+        <div class="quiz-step" data-step="2">
+          <div class="quiz-q">Где проходит вечеринка? 📍</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-value="apartment">🏠 Квартира</button>
+            <button class="quiz-option" data-value="loft">🏢 Лофт</button>
+            <button class="quiz-option" data-value="house">🌲 Дом / Загород</button>
+            <button class="quiz-option" data-value="venue">🎪 Ивент-площадка / Клуб</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Mix type -->
+        <div class="quiz-step" data-step="3">
+          <div class="quiz-q">Какой формат по смесям? 💨</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-value="no-nic">Безникотиновый формат</button>
+            <button class="quiz-option" data-value="nic">Никотин (18+)</button>
+            <button class="quiz-option" data-value="mixed">Смешанный (для разных гостей)</button>
+            <button class="quiz-option" data-value="dunno">Ещё не решили</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Hours — triggers result -->
+        <div class="quiz-step" data-step="4">
+          <div class="quiz-q">Сколько часов? ⏰</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-value="2">2 часа</button>
+            <button class="quiz-option" data-value="3">3 часа</button>
+            <button class="quiz-option" data-value="4+">4+ часа</button>
+            <button class="quiz-option" data-value="dunno">Не знаю</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Result -->
+        <div class="quiz-step">
+          <div class="quiz-result">
+            <p>По вашим ответам лучше всего подойдёт:</p>
+            <div class="result-package">«Основной движ»</div>
+            <ul class="result-features">
+              <li>4 электрокальяна</li>
+              <li>3 часа обслуживания</li>
+              <li>1 мастер</li>
+              <li>Неоновая зона</li>
+              <li>Для 10–20 гостей</li>
+            </ul>
+            <p style="color:var(--muted);font-size:0.88rem;margin-bottom:24px;">
+              Стоимость зависит от даты и локации. Рассчитаем за 5 минут.
+            </p>
+            <div class="result-cta">
+              <button class="btn btn-primary" data-next="5">Забронировать дату →</button>
+              <a href="https://t.me/vldq06" class="btn btn-ghost" target="_blank" rel="noopener" data-track="messenger_click_tg">Написать в Telegram</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 6: Contact form -->
+        <div class="quiz-step">
+          <div class="quiz-q">Оставь контакты — закрепим дату 📅</div>
+          <form class="quiz-contact-form" novalidate>
+            <div class="quiz-form-grid">
+              <div class="form-group">
+                <label class="form-label" for="q-name">Имя</label>
+                <input type="text" id="q-name" name="name" class="form-input" placeholder="Александра">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="q-phone">Телефон <span>*</span></label>
+                <input type="tel" id="q-phone" name="phone" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="q-date">Дата вечеринки <span>*</span></label>
+                <input type="date" id="q-date" name="date" class="form-input" required>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="q-comment">Комментарий</label>
+                <textarea id="q-comment" name="comment" class="form-textarea" placeholder="Тема вечеринки, особые пожелания..."></textarea>
+              </div>
+            </div>
+            <label class="form-checkbox">
+              <input type="checkbox" name="age" required> Подтверждаю, что мне и гостям есть 18 лет
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" name="privacy" required> Согласен(на) с <button type="button" data-modal="privacy" style="color:var(--accent-1);background:none;border:none;cursor:pointer;font-family:inherit;font-size:inherit;padding:0;">политикой обработки данных</button>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:16px;" data-track="form_submit">
+              Подтвердить и забронировать
+            </button>
+          </form>
+        </div>
+
+        <!-- Success -->
+        <div class="quiz-step quiz-success">
+          <div class="quiz-result">
+            <span class="success-icon">🎉</span>
+            <h3>Заявка принята!</h3>
+            <p style="color:var(--muted);margin:12px 0 28px;">Напишем в Telegram/WhatsApp или позвоним — обычно в течение 5–10 минут.</p>
+            <div class="success-cta">
+              <a href="https://t.me/vldq06" class="btn btn-tg" target="_blank" rel="noopener" data-track="messenger_click_tg">Написать в Telegram</a>
+              <a href="https://wa.me/79516729204" class="btn btn-wa" target="_blank" rel="noopener" data-track="messenger_click_wa">Написать в WhatsApp</a>
+            </div>
+            <p style="font-size:0.82rem;color:var(--muted-2);margin-top:20px;">Если срочно — звоните: <a href="tel:+79516729204" style="color:var(--accent-1);">+7 (951) 672-92-04</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="section" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-label reveal">Галерея</div>
+    <h2 id="gallery-title" class="section-title reveal reveal-delay-1">Неон, люди, движ</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Снимаем как есть — без постановки.</p>
+
+    <div class="gallery-tabs reveal reveal-delay-3">
+      <button class="gallery-tab active" data-tab="photos">📸 Фото</button>
+      <button class="gallery-tab" data-tab="videos">🎬 Видео</button>
+    </div>
+
+    <div id="photos" class="gallery-panel active">
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1560624052-449f5ddf0c31?w=600&auto=format" alt="Кальянная зона" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1543007631-283050bb3e8c?w=600&auto=format" alt="Вечеринка" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&auto=format" alt="DJ вечеринка" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format" alt="Лаунж" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=600&auto=format" alt="Ночная вечеринка" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?w=600&auto=format" alt="Неоновый декор" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format" alt="Праздник" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&auto=format" alt="Ивент" loading="lazy">
+      </div>
+    </div>
+
+    <div id="videos" class="gallery-panel">
+      <div class="video-grid">
+        <div class="video-card" data-video="b55ad83f815ac6208ad35f1c58618d60" data-platform="rutube" data-title="Атмосфера вечера" role="button" tabindex="0" aria-label="Смотреть видео: Атмосфера вечера">
+          <img src="https://rutube.ru/api/video/b55ad83f815ac6208ad35f1c58618d60/thumbnail/" alt="Видео 1" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=400&auto=format'">
+          <div class="video-card-overlay">
+            <div class="video-play">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <div class="video-card-label">Атмосфера вечера</div>
+        </div>
+        <div class="video-card" data-video="fcff330de19128f080b9b81cc72d7f30" data-platform="rutube" data-title="Неоновая зона" role="button" tabindex="0" aria-label="Смотреть видео: Неоновая зона">
+          <img src="https://rutube.ru/api/video/fcff330de19128f080b9b81cc72d7f30/thumbnail/" alt="Видео 2" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&auto=format'">
+          <div class="video-card-overlay">
+            <div class="video-play">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <div class="video-card-label">Неоновая зона</div>
+        </div>
+        <div class="video-card" data-video="-48100929_456244075" data-platform="vk" data-title="Движ на вечеринке" role="button" tabindex="0" aria-label="Смотреть видео: Движ на вечеринке">
+          <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=400&auto=format" alt="Видео 3" loading="lazy">
+          <div class="video-card-overlay">
+            <div class="video-play">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <div class="video-card-label">Движ вечеринки</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
+    <button class="lightbox-arrow prev" id="lightbox-prev" aria-label="Предыдущее">‹</button>
+    <img id="lightbox-img" src="" alt="Фото">
+    <button class="lightbox-arrow next" id="lightbox-next" aria-label="Следующее">›</button>
+  </div>
+</div>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" class="section" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="section-label reveal">Отзывы</div>
+    <h2 id="reviews-title" class="section-title reveal reveal-delay-1">Говорят после вечеринки</h2>
+
+    <div class="reviews-track">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Заказывали на день рождения — <em>зона выглядела просто топ</em>. Приехали вовремя, развернули за 25 минут. Гости были в восторге, особенно декор с неоном. После всё убрали, ни одной претензии.
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div class="review-info">
+            <strong>Александра К.</strong>
+            <span>День рождения · Лофт</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Брали «Основной движ» на afterparty у друга дома. <em>Было чисто и аккуратно</em> — хозяин квартиры даже не поверил, что там 15 человек тусило. Мастер молодец, всегда был рядом. Берём ещё!
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">М</div>
+          <div class="review-info">
+            <strong>Максим Р.</strong>
+            <span>Afterparty · Квартира</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Организовывала корпоратив в лофте — <em>приехали вовремя, всё настроили без нас</em>. Вся логистика взяла 10 минут переписки. Зона выглядела профессионально. Рекомендую всем организаторам!
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div class="review-info">
+            <strong>Екатерина В.</strong>
+            <span>Корпоратив · Лофт</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-cta reveal">
+      <a href="#contact" class="btn btn-primary" data-track="cta_click_book">Хочу так же →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-label reveal">FAQ</div>
+    <h2 id="faq-title" class="section-title reveal reveal-delay-1">Часто спрашивают</h2>
+
+    <div class="faq-container">
+      <div class="faq-controls reveal reveal-delay-2">
+        <button class="faq-toggle-all" id="faq-toggle-all">Открыть все</button>
+      </div>
+
+      <div class="faq-list reveal reveal-delay-3">
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Можно в квартире?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Да. Электрокальяны работают без угля и золы. Нужна розетка и место примерно 1–2 м² под зону.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Запах будет?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Запаха угля и гари нет. Интенсивность аромата смесей зависит от формата и проветривания помещения.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Вы убираете после себя?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Да. Привозим, обслуживаем весь вечер, демонтируем и всё вывозим с собой — никакой уборки для вас.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Сколько времени на монтаж?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Обычно до 30 минут. Точное время зависит от площадки, доступа и выбранного пакета.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Работаете с никотином?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Есть варианты по запросу строго 18+. Также доступен безникотиновый формат — уточняем при бронировании.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Можно продлить?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Да, если нет следующего заказа. Продление оплачивается по почасовому тарифу — уточняем на месте.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>За сколько дней бронировать?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Рекомендуем за 3–7 дней. Пятница и суббота разбираются быстрее — советуем не откладывать.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Что нужно подготовить?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Розетка, свободное место под зону и доступ на площадку к моменту монтажа. Всё остальное — за нами.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section id="safety" class="section" style="padding-top:60px;padding-bottom:80px;" aria-labelledby="safety-title">
+  <div class="container">
+    <div class="section-label reveal">Безопасность</div>
+    <h2 id="safety-title" class="section-title reveal reveal-delay-1">Чётко и безопасно</h2>
+
+    <div class="safety-grid">
+      <div class="reveal reveal-delay-2">
+        <ul class="safety-list">
+          <li><span style="color:var(--accent-1);font-size:1.1rem">🔞</span> &nbsp;Работаем только с 18+</li>
+          <li><span style="color:var(--accent-1);font-size:1.1rem">🏠</span> &nbsp;В квартире — без угля, искр и золы</li>
+          <li><span style="color:var(--accent-1);font-size:1.1rem">✅</span> &nbsp;Соблюдаем правила площадки</li>
+          <li><span style="color:var(--accent-1);font-size:1.1rem">🛋️</span> &nbsp;Бережно относимся к интерьеру и мебели</li>
+          <li><span style="color:var(--accent-1);font-size:1.1rem">💨</span> &nbsp;Формат смесей — по запросу и под гостей</li>
+        </ul>
+        <div class="safety-note">
+          Финальные условия и состав услуги фиксируются при подтверждении заказа.
+        </div>
+      </div>
+
+      <div class="safety-icon-grid reveal reveal-delay-3">
+        <div class="safety-icon-item">
+          <span class="icon">🔥</span>
+          <span>Без угля<br>и искр</span>
+        </div>
+        <div class="safety-icon-item">
+          <span class="icon">🧹</span>
+          <span>Убираем<br>за собой</span>
+        </div>
+        <div class="safety-icon-item">
+          <span class="icon">⏱️</span>
+          <span>Приезжаем<br>вовремя</span>
+        </div>
+        <div class="safety-icon-item">
+          <span class="icon">🛡️</span>
+          <span>Только<br>18+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="contact-bg"></div>
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="section-label reveal">Бронирование</div>
+        <h2 id="contact-title" class="reveal reveal-delay-1">Добавим «Точку»<br>на твоей вечеринке?</h2>
+        <p class="contact-desc reveal reveal-delay-2">
+          Оставь контакты — уточним детали и закрепим дату. Отвечаем в течение 5–10 минут.
+        </p>
+        <div class="contact-messengers reveal reveal-delay-3">
+          <a href="https://t.me/vldq06" class="btn btn-tg" target="_blank" rel="noopener" data-track="messenger_click_tg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.07 9.75c-.152.68-.554.843-1.123.524l-3.108-2.29-1.5 1.443c-.166.166-.305.305-.626.305l.224-3.174 5.775-5.217c.252-.224-.054-.348-.39-.124L7.09 14.41l-3.036-.947c-.66-.206-.673-.66.138-.977l11.86-4.574c.55-.2 1.03.134.51.336z"/></svg>
+            Telegram
+          </a>
+          <a href="https://wa.me/79516729204" class="btn btn-wa" target="_blank" rel="noopener" data-track="messenger_click_wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.38 1.26 4.8L2.05 22l5.42-1.42c1.37.73 2.93 1.15 4.57 1.15h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm4.49 14.01c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.96-.14.16-.29.18-.53.06a8.44 8.44 0 01-2.49-1.52 9.38 9.38 0 01-1.73-2.12c-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.39.08-.16.04-.29-.02-.41-.06-.12-.55-1.32-.75-1.81-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.29-.22.24-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.13.16 1.56.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+            WhatsApp
+          </a>
+          <a href="tel:+79516729204" class="btn btn-ghost" data-track="phone_click">
+            📞 +7 (951) 672-92-04
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form reveal reveal-delay-2">
+        <div class="contact-form-title">Форма бронирования</div>
+        <div id="contact-success" class="form-success">
+          <span class="success-icon">🎉</span>
+          <h3>Заявка получена!</h3>
+          <p style="color:var(--muted);margin:12px 0 24px;">Напишем в Telegram/WhatsApp или позвоним в течение 5–10 минут.</p>
+          <div class="success-cta">
+            <a href="https://t.me/vldq06" class="btn btn-tg" target="_blank" rel="noopener" data-track="messenger_click_tg">Telegram</a>
+            <a href="https://wa.me/79516729204" class="btn btn-wa" target="_blank" rel="noopener" data-track="messenger_click_wa">WhatsApp</a>
+          </div>
+          <p style="font-size:0.82rem;color:var(--muted-2);margin-top:16px;">Если срочно — <a href="tel:+79516729204" style="color:var(--accent-1);">+7 (951) 672-92-04</a></p>
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="contact-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="c-name">Имя</label>
+              <input type="text" id="c-name" name="name" class="form-input" placeholder="Ваше имя">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-phone">Телефон <span style="color:var(--accent-1)">*</span></label>
+              <input type="tel" id="c-phone" name="phone" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" for="c-date">Дата вечеринки <span style="color:var(--accent-1)">*</span></label>
+            <input type="date" id="c-date" name="date" class="form-input" required>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" for="c-format">Формат</label>
+            <select id="c-format" name="format" class="form-select">
+              <option value="">Выберите формат</option>
+              <option>Квартира</option>
+              <option>Лофт</option>
+              <option>Дом / Загород</option>
+              <option>Ивент-площадка</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" for="c-guests">Количество гостей</label>
+            <input type="text" id="c-guests" name="guests" class="form-input" placeholder="Примерно">
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label class="form-label" for="c-comment">Комментарий</label>
+            <textarea id="c-comment" name="comment" class="form-textarea" placeholder="Тема вечеринки, особые пожелания..."></textarea>
+          </div>
+          <label class="form-checkbox" style="margin-bottom:10px;">
+            <input type="checkbox" name="age" required>
+            Мне есть 18 лет
+          </label>
+          <label class="form-checkbox" style="margin-bottom:20px;">
+            <input type="checkbox" name="privacy" required>
+            Согласен(на) с <button type="button" data-modal="privacy" style="color:var(--accent-1);background:none;border:none;cursor:pointer;font-family:inherit;font-size:inherit;padding:0;display:inline;">политикой обработки данных</button>
+          </label>
+          <button type="submit" class="btn btn-primary btn-full" data-track="form_submit">
+            Забронировать дату
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" aria-label="Подвал сайта">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-dot" aria-hidden="true"></span>
+          Точка Дыма
+        </div>
+        <p class="footer-tagline">Центр притяжения твоей вечеринки.<br>Кальянная зона на выезд в СПб.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+79516729204" data-track="phone_click">📞 +7 (951) 672-92-04</a></li>
+          <li><a href="https://t.me/vldq06" target="_blank" rel="noopener" data-track="messenger_click_tg">✈️ Telegram</a></li>
+          <li><a href="https://wa.me/79516729204" target="_blank" rel="noopener" data-track="messenger_click_wa">💬 WhatsApp</a></li>
+          <li><a href="mailto:hello@tochkadyma.ru">✉️ hello@tochkadyma.ru</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>География</h4>
+        <ul class="footer-links">
+          <li><span style="font-size:0.88rem;color:var(--muted);">📍 Санкт-Петербург</span></li>
+          <li><span style="font-size:0.88rem;color:var(--muted);">Выезд по городу и ближайшим районам</span></li>
+          <li style="margin-top:8px;"><a href="#contact">Уточнить адрес →</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Документы</h4>
+        <ul class="footer-links">
+          <li><button class="footer-links" data-modal="privacy" style="display:inline;background:none;border:none;cursor:pointer;color:var(--muted);font-family:inherit;font-size:0.88rem;padding:0;">Политика конфиденциальности</button></li>
+          <li><button data-modal="offer" style="background:none;border:none;cursor:pointer;color:var(--muted);font-family:inherit;font-size:0.88rem;padding:0;">Пользовательское соглашение</button></li>
+          <li><button data-modal="cookies" style="background:none;border:none;cursor:pointer;color:var(--muted);font-family:inherit;font-size:0.88rem;padding:0;">Политика cookies</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2025 Точка Дыма. Все права защищены.</p>
+      <span class="footer-age" title="Только для лиц старше 18 лет">18+</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+
+<!-- Quiz Modal -->
+<div id="quiz-modal" class="modal-overlay">
+  <div class="modal" style="max-width:760px;">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <div data-quiz>
+      <div style="text-align:center;margin-bottom:32px;">
+        <h3 style="font-size:1.4rem;margin-bottom:8px;">Подберём формат за 1 минуту</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">4 вопроса → оптимальный комплект</p>
+      </div>
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:0%"></div></div>
+        <span class="quiz-step-label">Шаг 1 из 4</span>
+      </div>
+      <div class="quiz-step active" data-step="1">
+        <div class="quiz-q">Сколько гостей? 👥</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="6–10">6–10</button>
+          <button class="quiz-option" data-value="10–20">10–20</button>
+          <button class="quiz-option" data-value="20–35">20–35</button>
+          <button class="quiz-option" data-value="35+">35+</button>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="2">
+        <div class="quiz-q">Локация? 📍</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="apartment">🏠 Квартира</button>
+          <button class="quiz-option" data-value="loft">🏢 Лофт</button>
+          <button class="quiz-option" data-value="house">🌲 Дом</button>
+          <button class="quiz-option" data-value="venue">🎪 Площадка</button>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="3">
+        <div class="quiz-q">Формат по смесям? 💨</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="no-nic">Безникотиновый</button>
+          <button class="quiz-option" data-value="nic">Никотин (18+)</button>
+          <button class="quiz-option" data-value="mixed">Смешанный</button>
+          <button class="quiz-option" data-value="dunno">Не знаю</button>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="4">
+        <div class="quiz-q">Сколько часов? ⏰</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="2">2 часа</button>
+          <button class="quiz-option" data-value="3">3 часа</button>
+          <button class="quiz-option" data-value="4+">4+ часа</button>
+          <button class="quiz-option" data-value="dunno">Не знаю</button>
+        </div>
+      </div>
+      <div class="quiz-step">
+        <div class="quiz-result">
+          <p>Лучше всего подойдёт:</p>
+          <div class="result-package">«Основной движ»</div>
+          <ul class="result-features"></ul>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px;">Стоимость зависит от даты и локации. Рассчитаем за 5 минут.</p>
+          <div class="result-cta">
+            <button class="btn btn-primary" data-next="5">Забронировать →</button>
+            <a href="https://t.me/vldq06" class="btn btn-ghost" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+      </div>
+      <div class="quiz-step">
+        <div class="quiz-q">Контакты для брони 📅</div>
+        <form class="quiz-contact-form" novalidate>
+          <div class="quiz-form-grid">
+            <div class="form-group">
+              <label class="form-label">Имя</label>
+              <input type="text" name="name" class="form-input" placeholder="Ваше имя">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Телефон <span style="color:var(--accent-1)">*</span></label>
+              <input type="tel" name="phone" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Дата <span style="color:var(--accent-1)">*</span></label>
+              <input type="date" name="date" class="form-input" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Комментарий</label>
+              <textarea name="comment" class="form-textarea" placeholder="Особые пожелания..."></textarea>
+            </div>
+          </div>
+          <label class="form-checkbox" style="margin-bottom:10px;">
+            <input type="checkbox" name="age" required> Мне есть 18 лет
+          </label>
+          <label class="form-checkbox" style="margin-bottom:16px;">
+            <input type="checkbox" name="privacy" required> Согласен(на) с политикой обработки данных
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Подтвердить бронь</button>
+        </form>
+      </div>
+      <div class="quiz-step">
+        <div class="quiz-result" style="text-align:center;">
+          <span class="success-icon">🎉</span>
+          <h3>Заявка принята!</h3>
+          <p style="color:var(--muted);margin:12px 0 24px;">Свяжемся в течение 5–10 минут.</p>
+          <div class="success-cta">
+            <a href="https://t.me/vldq06" class="btn btn-tg" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://wa.me/79516729204" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Package 1 Modal -->
+<div id="modal-pkg1" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <h3>Разогрев — что входит</h3>
+    <ul class="modal-features">
+      <li>✓ 2 электрокальяна премиум-класса</li>
+      <li>✓ 2 часа обслуживания мастером</li>
+      <li>✓ 1 профессиональный мастер</li>
+      <li>✓ Монтаж зоны (~30 минут)</li>
+      <li>✓ Полный демонтаж и уборка</li>
+      <li>✓ Расходные материалы</li>
+      <li>✓ Базовый декор стойки</li>
+    </ul>
+    <a href="#contact" class="btn btn-primary btn-full" style="margin-top:20px;">Забронировать</a>
+  </div>
+</div>
+
+<!-- Privacy Modal -->
+<div id="modal-privacy" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <div class="privacy-content">
+      <h3 style="margin-top:0;">Политика конфиденциальности</h3>
+      <p>Настоящая Политика конфиденциальности регулирует порядок обработки персональных данных пользователей сайта «Точка Дыма».</p>
+      <h3>Какие данные мы собираем</h3>
+      <p>Имя, номер телефона, дату мероприятия, комментарии к заказу, которые вы указываете в форме бронирования.</p>
+      <h3>Как мы используем данные</h3>
+      <p>Данные используются исключительно для связи с вами в целях подтверждения и оформления заказа. Мы не передаём ваши данные третьим лицам.</p>
+      <h3>Cookies</h3>
+      <p>Сайт использует cookies для корректной работы форм и аналитики посещаемости. Продолжая использовать сайт, вы соглашаетесь с использованием cookies.</p>
+      <h3>Контакты</h3>
+      <p>По вопросам обработки данных: <a href="mailto:hello@tochkadyma.ru" style="color:var(--accent-1);">hello@tochkadyma.ru</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Offer Modal -->
+<div id="modal-offer" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <div class="privacy-content">
+      <h3 style="margin-top:0;">Пользовательское соглашение</h3>
+      <p>Используя данный сайт и заполняя форму бронирования, вы подтверждаете, что ознакомились и согласны с условиями оказания услуг.</p>
+      <h3>Условия оказания услуг</h3>
+      <p>Услуги оказываются исключительно лицам, достигшим 18 лет. Организация оставляет за собой право отказать в предоставлении услуги без объяснения причин.</p>
+      <h3>Ответственность</h3>
+      <p>Клиент несёт ответственность за соблюдение правил площадки. Финальные условия фиксируются при подтверждении заказа.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Cookies Modal -->
+<div id="modal-cookies" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" aria-label="Закрыть">✕</button>
+    <div class="privacy-content">
+      <h3 style="margin-top:0;">Политика использования Cookies</h3>
+      <p>Сайт «Точка Дыма» использует технологию cookies для обеспечения корректной работы сайта и сбора анонимной статистики посещаемости.</p>
+      <h3>Типы cookies</h3>
+      <p><strong>Технические</strong> — необходимы для работы сайта и форм. <strong>Аналитические</strong> — помогают понять, как пользователи взаимодействуют с сайтом (Яндекс.Метрика, Google Analytics).</p>
+      <p>Вы можете отключить cookies в настройках браузера, однако это может повлиять на работу отдельных функций сайта.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Video Modal -->
+<div id="video-modal" class="video-modal-overlay" role="dialog" aria-modal="true" aria-label="Видеоплеер">
+  <div class="video-modal-inner">
+    <div class="video-modal-header">
+      <span class="video-modal-title" id="video-modal-title">Видео</span>
+      <button class="video-modal-close" id="video-modal-close" aria-label="Закрыть видео">✕</button>
+    </div>
+    <div class="video-modal-frame">
+      <iframe
+        id="video-modal-iframe"
+        src=""
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        title="Видео Точка Дыма"
+      ></iframe>
+    </div>
+    <p class="video-modal-note">
+      Это демо-видео. Здесь будут ваши реальные ролики с вечеринок.
+      <br>Вставить своё видео: <a href="https://t.me/tochkadyma" target="_blank">напишите нам</a>
+    </p>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+<!-- /* ============================================
+   ТОЧКА ДЫМА — MAIN JS
+   ============================================ */
+
+// === UTILITIES === -->
+
+function $(sel) { return document.querySelector(sel); }
+function $$(sel) { return document.querySelectorAll(sel); }
+
+// Save UTM params
+function saveUTM() {
+  const params = new URLSearchParams(window.location.search);
+  const utms = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  utms.forEach(p => {
+    if (params.has(p)) localStorage.setItem(p, params.get(p));
+  });
+}
+
+function getUTMs() {
+  const utms = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(p => {
+    const v = localStorage.getItem(p);
+    if (v) utms[p] = v;
+  });
+  return utms;
+}
+
+// Analytics helper (Yandex.Metrika / GA4 stubs)
+function track(event, params) {
+  try {
+    if (typeof ym !== 'undefined') ym(YOUR_YM_ID, 'reachGoal', event, params);
+    if (typeof gtag !== 'undefined') gtag('event', event, params);
+  } catch(e) {}
+  console.log('[Track]', event, params);
+}
+
+// === PROGRESS BAR ===
+function initProgressBar() {
+  const bar = $('#progress-bar');
+  if (!bar) return;
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max * 100) : 0) + '%';
+    requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// === HEADER ===
+function initHeader() {
+  const header = $('#header');
+  if (!header) return;
+  function onScroll() {
+    header.classList.toggle('is-scrolled', window.scrollY > 60);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+// === MOBILE MENU ===
+function initMobileMenu() {
+  const burger = $('#burger');
+  const menu = $('#mobile-menu');
+  const overlay = $('#mobile-menu-overlay');
+  if (!burger || !menu || !overlay) return;
+
+  function open() {
+    burger.classList.add('active');
+    menu.classList.add('active');
+    overlay.classList.add('active');
+    document.body.classList.add('menu-open');
+  }
+
+  function close() {
+    burger.classList.remove('active');
+    menu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.classList.remove('menu-open');
+  }
+
+  burger.addEventListener('click', () => menu.classList.contains('active') ? close() : open());
+  overlay.addEventListener('click', close);
+  $$('#mobile-menu a').forEach(link => link.addEventListener('click', close));
+}
+
+// === SMOOTH SCROLL ===
+function initSmoothScroll() {
+  $$('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+      const target = $(anchor.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerH;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+}
+
+// === SCROLLSPY ===
+function initScrollspy() {
+  const sections = $$('section[id]');
+  const navLinks = $$('.nav-desktop a[href^="#"]');
+  if (!sections.length || !navLinks.length) return;
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+}
+
+// === SCROLL REVEAL ===
+function initReveal() {
+  const els = $$('.reveal');
+  if (!els.length) return;
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  els.forEach(el => obs.observe(el));
+}
+
+// === FAQ ===
+function initFAQ() {
+  const items = $$('.faq-item');
+  const toggleAll = $('#faq-toggle-all');
+  let allOpen = false;
+
+  items.forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      // Close all first (single mode)
+      items.forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+      track('faq_open', { question: btn.querySelector('span').textContent.trim() });
+    });
+  });
+
+  if (toggleAll) {
+    toggleAll.addEventListener('click', () => {
+      allOpen = !allOpen;
+      items.forEach(i => i.classList.toggle('open', allOpen));
+      toggleAll.textContent = allOpen ? 'Закрыть все' : 'Открыть все';
+    });
+  }
+}
+
+// === GALLERY ===
+function initGallery() {
+  // Tabs
+  $$('.gallery-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      $$('.gallery-tab').forEach(t => t.classList.remove('active'));
+      $$('.gallery-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.tab;
+      const panel = $(`#${target}`);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  // Lightbox
+  const lightbox = $('#lightbox');
+  const lightboxImg = $('#lightbox-img');
+  let currentImages = [];
+  let currentIdx = 0;
+
+  if (!lightbox || !lightboxImg) return;
+
+  function openLightbox(src, imgs, idx) {
+    lightboxImg.src = src;
+    currentImages = imgs;
+    currentIdx = idx;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function navigate(dir) {
+    currentIdx = (currentIdx + dir + currentImages.length) % currentImages.length;
+    lightboxImg.src = currentImages[currentIdx];
+  }
+
+  $$('.gallery-grid img').forEach((img, idx, all) => {
+    img.addEventListener('click', () => {
+      const srcs = Array.from(all).map(i => i.src);
+      openLightbox(img.src, srcs, idx);
+      track('gallery_view', {});
+    });
+  });
+
+  // === VIDEO MODAL ===
+  const videoModal = $('#video-modal');
+  const videoIframe = $('#video-modal-iframe');
+  const videoModalTitle = $('#video-modal-title');
+  const videoModalClose = $('#video-modal-close');
+
+  function openVideoModal(videoId, title, platform) {
+    if (!videoModal || !videoIframe) return;
+    let embedSrc = '';
+    if (platform === 'vk') {
+      const parts = videoId.split('_');
+      embedSrc = `https://vkvideo.ru/video_ext.php?oid=${parts[0]}&id=${parts[1]}&hd=2`;
+    } else {
+      embedSrc = `https://rutube.ru/play/embed/${videoId}/`;
+    }
+    videoIframe.src = embedSrc;
+    if (videoModalTitle) videoModalTitle.textContent = title || 'Видео';
+    videoModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    track('gallery_video_open', { videoId });
+  }
+
+  function closeVideoModal() {
+    if (!videoModal || !videoIframe) return;
+    videoIframe.src = ''; // stop playback
+    videoModal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  $$('.video-card').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      const videoId = card.dataset.video;
+      const title = card.dataset.title || 'Видео';
+      const platform = card.dataset.platform || 'rutube';
+      if (videoId) openVideoModal(videoId, title, platform);
+    });
+    // Keyboard accessibility
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const videoId = card.dataset.video;
+        const title = card.dataset.title || 'Видео';
+        const platform = card.dataset.platform || 'rutube';
+        if (videoId) openVideoModal(videoId, title, platform);
+      }
+    });
+  });
+
+  if (videoModalClose) videoModalClose.addEventListener('click', closeVideoModal);
+
+  if (videoModal) {
+    videoModal.addEventListener('click', e => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && videoModal?.classList.contains('active')) {
+      closeVideoModal();
+    }
+  });
+
+  $('#lightbox-close')?.addEventListener('click', closeLightbox);
+  $('#lightbox-prev')?.addEventListener('click', () => navigate(-1));
+  $('#lightbox-next')?.addEventListener('click', () => navigate(1));
+
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigate(-1);
+    if (e.key === 'ArrowRight') navigate(1);
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  lightbox.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+  }, { passive: true });
+}
+
+// === MODALS ===
+function initModals() {
+  // Package details modals
+  $$('[data-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.modal;
+      const modal = $(`#modal-${id}`);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  // Close modals
+  $$('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay || e.target.classList.contains('modal-close')) {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      $$('.modal-overlay.active').forEach(m => {
+        m.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+}
+
+// === PHONE MASK ===
+function initPhoneMask() {
+  $$('.phone-mask').forEach(input => {
+    input.addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '');
+      if (v.startsWith('8')) v = '7' + v.slice(1);
+      if (!v.startsWith('7')) v = '7' + v;
+      v = v.slice(0, 11);
+      let formatted = '+7';
+      if (v.length > 1) formatted += ' (' + v.slice(1, 4);
+      if (v.length >= 4) formatted += ') ' + v.slice(4, 7);
+      if (v.length >= 7) formatted += '-' + v.slice(7, 9);
+      if (v.length >= 9) formatted += '-' + v.slice(9, 11);
+      this.value = formatted;
+    });
+    input.addEventListener('focus', function() {
+      if (!this.value) this.value = '+7 ';
+    });
+  });
+}
+
+// === FORM VALIDATION ===
+function validatePhone(val) {
+  return val.replace(/\D/g, '').length >= 11;
+}
+
+function validateDate(val) {
+  return val.trim().length > 0;
+}
+
+function showError(input, msg) {
+  input.classList.add('error');
+  let err = input.nextElementSibling;
+  if (!err || !err.classList.contains('form-error')) {
+    err = document.createElement('div');
+    err.className = 'form-error';
+    input.parentNode.insertBefore(err, input.nextSibling);
+  }
+  err.textContent = msg;
+  err.style.display = 'block';
+}
+
+function clearError(input) {
+  input.classList.remove('error');
+  const err = input.nextElementSibling;
+  if (err && err.classList.contains('form-error')) err.style.display = 'none';
+}
+
+// === CONTACT FORM ===
+function initContactForm() {
+  const form = $('#contact-form');
+  if (!form) return;
+
+  const phoneInput = form.querySelector('.phone-mask');
+  const dateInput = form.querySelector('[name="date"]');
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => clearError(phoneInput));
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    if (phoneInput && !validatePhone(phoneInput.value)) {
+      showError(phoneInput, 'Введите корректный телефон');
+      valid = false;
+    }
+
+    if (dateInput && !validateDate(dateInput.value)) {
+      showError(dateInput, 'Укажите дату');
+      valid = false;
+    }
+
+    const ageCheck = form.querySelector('[name="age"]');
+    const privacyCheck = form.querySelector('[name="privacy"]');
+
+    if (ageCheck && !ageCheck.checked) {
+      alert('Пожалуйста, подтвердите, что вам есть 18 лет');
+      valid = false;
+    }
+
+    if (privacyCheck && !privacyCheck.checked) {
+      alert('Необходимо согласиться с политикой обработки данных');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const submitBtn = form.querySelector('[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем...';
+
+    // Collect data
+    const data = Object.fromEntries(new FormData(form));
+    data.utms = getUTMs();
+
+    // Simulate submit (replace with actual endpoint)
+    await new Promise(r => setTimeout(r, 1200));
+
+    // Success state
+    form.style.display = 'none';
+    const success = $('#contact-success');
+    if (success) success.classList.add('active');
+
+    track('form_submit', { form: 'contact' });
+    submitBtn.disabled = false;
+  });
+}
+
+// === QUIZ ===
+function initQuiz() {
+  const quizes = $$('[data-quiz]');
+
+  quizes.forEach(quizEl => {
+    const steps = quizEl.querySelectorAll('.quiz-step');
+    const progressFill = quizEl.querySelector('.quiz-progress-fill');
+    const stepLabel = quizEl.querySelector('.quiz-step-label');
+    const totalSteps = steps.length - 1; // last step is result
+
+    let currentStep = 0;
+    const answers = {};
+
+    function goTo(stepIdx) {
+      steps.forEach(s => s.classList.remove('active'));
+      if (steps[stepIdx]) steps[stepIdx].classList.add('active');
+      currentStep = stepIdx;
+
+      const progress = stepIdx === steps.length - 1 ? 100 : Math.round((stepIdx / (totalSteps - 1)) * 80);
+      if (progressFill) progressFill.style.width = progress + '%';
+      if (stepLabel) stepLabel.textContent = `Шаг ${Math.min(stepIdx + 1, totalSteps)} из ${totalSteps}`;
+    }
+
+    function calcRecommendation() {
+      const guests = answers[1];
+      const hours = answers[4];
+
+      if (guests === '35+') return 'main-stage';
+      if (guests === '20–35' || hours === '4+') return 'main-stage';
+      if (guests === '10–20' || hours === '3') return 'main-move';
+      return 'warmup';
+    }
+
+    const packages = {
+      warmup: {
+        name: '«Разогрев»',
+        features: ['2 электрокальяна', '2 часа обслуживания', '1 мастер', 'Для 6–10 гостей', 'Монтаж/демонтаж включён']
+      },
+      'main-move': {
+        name: '«Основной движ»',
+        features: ['4 электрокальяна', '3 часа обслуживания', '1 мастер', 'Неоновая стойка / зона', 'Для 10–20 гостей']
+      },
+      'main-stage': {
+        name: '«Главная сцена»',
+        features: ['6–8 электрокальянов', '4 часа обслуживания', '2 мастера', 'Расширенная лаунж-зона', 'Для 20–40 гостей']
+      }
+    };
+
+    function showResult() {
+      const pkgKey = calcRecommendation();
+      const pkg = packages[pkgKey];
+      const resultName = quizEl.querySelector('.result-package');
+      const resultFeatures = quizEl.querySelector('.result-features');
+
+      if (resultName) resultName.textContent = pkg.name;
+      if (resultFeatures) {
+        resultFeatures.innerHTML = pkg.features.map(f => `<li>${f}</li>`).join('');
+      }
+
+      goTo(steps.length - 2); // result step (before contact form)
+      track('quiz_complete', { package: pkgKey });
+    }
+
+    // Options
+    quizEl.querySelectorAll('.quiz-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const step = opt.closest('.quiz-step');
+        const stepNum = parseInt(step.dataset.step);
+        step.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        answers[stepNum] = opt.dataset.value;
+
+        // Auto advance for option steps
+        setTimeout(() => {
+          if (stepNum === 3) {
+            showResult();
+          } else {
+            goTo(currentStep + 1);
+          }
+        }, 250);
+      });
+    });
+
+    // Next buttons
+    quizEl.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetStep = parseInt(btn.dataset.next);
+        if (targetStep >= 0) goTo(targetStep);
+        else showResult();
+      });
+    });
+
+    // Contact form in quiz
+    const quizForm = quizEl.querySelector('.quiz-contact-form');
+    if (quizForm) {
+      const phoneInput = quizForm.querySelector('.phone-mask');
+
+      quizForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        if (phoneInput && !validatePhone(phoneInput.value)) {
+          showError(phoneInput, 'Введите корректный телефон');
+          valid = false;
+        }
+
+        const dateInput = quizForm.querySelector('[name="date"]');
+        if (dateInput && !validateDate(dateInput.value)) {
+          showError(dateInput, 'Укажите дату');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const submitBtn = quizForm.querySelector('[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем...';
+
+        const data = Object.fromEntries(new FormData(quizForm));
+        data.answers = answers;
+        data.utms = getUTMs();
+
+        await new Promise(r => setTimeout(r, 1200));
+
+        // Show success
+        quizEl.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+        const successStep = quizEl.querySelector('.quiz-success');
+        if (successStep) successStep.classList.add('active');
+
+        if (progressFill) progressFill.style.width = '100%';
+
+        track('quiz_submit', { package: calcRecommendation() });
+        // На всякий случай возвращаем кнопку в исходное состояние,
+        // если пользователь закроет модалку и откроет снова.
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Подтвердить и забронировать';
+        // Можно раскомментировать, если нужно очищать форму после успеха:
+        // quizForm.reset();
+      });
+    }
+
+    // Init
+    goTo(0);
+  });
+}
+
+// === QUIZ MODAL ===
+function initQuizModal() {
+  const openBtns = $$('[data-open-quiz]');
+  const modalOverlay = $('#quiz-modal');
+
+  if (!modalOverlay) return;
+
+  openBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modalOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      track('cta_click_quiz', {});
+    });
+  });
+
+  modalOverlay.addEventListener('click', e => {
+    if (e.target === modalOverlay || e.target.classList.contains('modal-close')) {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+}
+
+// === CTA TRACKING ===
+function initTracking() {
+  $$('[data-track]').forEach(el => {
+    el.addEventListener('click', () => {
+      track(el.dataset.track, {});
+    });
+  });
+}
+
+// === LAZY LOADING ===
+function initLazyLoad() {
+  if ('loading' in HTMLImageElement.prototype) return; // native
+
+  const imgs = $$('img[loading="lazy"]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        if (img.dataset.src) img.src = img.dataset.src;
+        obs.unobserve(img);
+      }
+    });
+  });
+
+  imgs.forEach(img => obs.observe(img));
+}
+
+// === INIT ===
+document.addEventListener('DOMContentLoaded', () => {
+  saveUTM();
+  initProgressBar();
+  initHeader();
+  initMobileMenu();
+  initSmoothScroll();
+  initScrollspy();
+  initReveal();
+  initFAQ();
+  initGallery();
+  initModals();
+  initPhoneMask();
+  initContactForm();
+  initQuiz();
+  initQuizModal();
+  initTracking();
+  initLazyLoad();
+});
+</script>
+</body>
+</html>
